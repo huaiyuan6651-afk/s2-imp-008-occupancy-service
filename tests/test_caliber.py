@@ -29,6 +29,15 @@ def test_doc_mentions_core_exclusions():
         assert term in text, f"caliber doc must mention {term}"
 
 
+def test_rounding_wording_pinned_in_doc():
+    """舍入模式（round half even）在口径库与文档两处必须同时出现。"""
+    text = DOC.read_text(encoding="utf-8")
+    for phrase in ("保留 4 位小数", "round half even"):
+        assert phrase in text, f"doc missing rounding phrase: {phrase}"
+        assert any(phrase in cal.rounding for cal in CALIBERS.values()), \
+            f"registry missing rounding phrase: {phrase}"
+
+
 def test_caliber_fields_complete():
     for cal in CALIBERS.values():
         assert cal.formula and cal.numerator and cal.denominator

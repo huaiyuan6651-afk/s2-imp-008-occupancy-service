@@ -8,12 +8,12 @@
 
 ## 运行与测试
 
-环境：Python 3.11+，依赖 `fastapi`、`httpx`（仅测试用）。本服务自带 mock 数据适配器，无需数据库即可运行。
+环境：Python 3.11+，依赖 `fastapi`、`uvicorn`、`httpx`/`pytest`（仅测试用）。本服务自带 mock 数据适配器，无需数据库即可运行。
 
 ```bash
 pip install fastapi uvicorn httpx pytest
 
-# 运行测试（26 项，覆盖全部 3 条验收标准）
+# 运行测试（28 项，覆盖全部 3 条验收标准）
 python -m pytest tests -v
 
 # 演示：复现《口径说明.md》3 个虚构计算示例
