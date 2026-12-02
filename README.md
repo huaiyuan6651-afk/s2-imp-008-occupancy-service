@@ -13,7 +13,7 @@
 ```bash
 pip install fastapi uvicorn httpx pytest
 
-# 运行测试（25 项，覆盖全部 3 条验收标准）
+# 运行测试（26 项，覆盖全部 3 条验收标准）
 python -m pytest tests -v
 
 # 演示：复现《口径说明.md》3 个虚构计算示例
