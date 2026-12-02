@@ -68,7 +68,8 @@ def create_app(adapter: OccupancyDataAdapter | None = None) -> FastAPI:
                 "items": [_result_to_dict(r) for r in rows]}
 
     @app.get("/api/v1/sites/{site_id}/occupancy/monthly")
-    def site_occupancy_monthly(site_id: str, year: int, month: int) -> dict:
+    def site_occupancy_monthly(site_id: str, year: int,
+                               month: int = Query(ge=1, le=12)) -> dict:
         try:
             res = occupancy.monthly_average(adapter, site_id, year, month)
         except KeyError:

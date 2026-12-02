@@ -11,7 +11,7 @@
 环境：Python 3.11+，依赖 `fastapi`、`httpx`（仅测试用）。本服务自带 mock 数据适配器，无需数据库即可运行。
 
 ```bash
-pip install fastapi httpx pytest
+pip install fastapi uvicorn httpx pytest
 
 # 运行测试（25 项，覆盖全部 3 条验收标准）
 python -m pytest tests -v

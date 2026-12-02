@@ -74,7 +74,7 @@ class Lease:
 class OccupancyResult:
     """Daily occupancy for one scope (site / floor / space type)."""
 
-    scope: str                 # "site:SITE-A" / "floor:F1" / "type:dedicated_desk"
+    scope: str                 # "site:SITE-A" / "floor:F1" / "space_type:dedicated_desk"
     day: date
     leased_count: int          # 分子：当日已租（可计类型）工位数
     rentable_count: int        # 分母：当日可租工位数

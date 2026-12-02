@@ -56,6 +56,12 @@ def test_monthly_endpoint():
     assert body["caliber"] == "occupancy_monthly"
 
 
+def test_monthly_invalid_month_422():
+    r = client().get("/api/v1/sites/SITE-A/occupancy/monthly",
+                     params={"year": 2026, "month": 13})
+    assert r.status_code == 422
+
+
 def test_unknown_site_404():
     r = client().get("/api/v1/sites/NOPE/occupancy", params={"date": "2026-06-03"})
     assert r.status_code == 404

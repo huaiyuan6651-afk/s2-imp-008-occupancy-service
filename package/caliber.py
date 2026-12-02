@@ -45,7 +45,8 @@ CALIBERS: dict[str, Caliber] = {
         numerator="与 occupancy_daily 相同，限定在该分片（楼层或空间类型）内",
         denominator="与 occupancy_daily 相同，限定在该分片内",
         exclusions=("与 occupancy_daily 相同；共享类型分片分母为 0，返回 null",),
-        rounding="同一天各分片分子之和、分母之和分别等于站点级分子与分母",
+        rounding="同 occupancy_daily：保留 4 位小数（round half even）；分母为 0 时返回 null。"
+                 "一致性约束：同一天各分片分子之和、分母之和分别等于站点级分子与分母",
     ),
     "occupancy_monthly": Caliber(
         key="occupancy_monthly",
